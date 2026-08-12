@@ -1,30 +1,54 @@
 (function(){
 
-	var initUrl = 'https://rtlmd.productivity.directory/initcontent.md';
+    var initUrl = 'https://rtlmd.productivity.directory/initcontent.md';
 
-	$(document).ready(function(){
-		if(localStorage!='' && localStorage['content']!=null){
-			$('textarea').val(localStorage['content']);
-		}else{
-			$.get(initUrl)
-			.done(function( data ) {
-				$('textarea').val(data);
-			});
-		}
+    $(document).ready(function(){
+        
+        var themeToggleBtn = $('#theme-toggle');
+        var htmlElement = document.documentElement;
+        
+        var currentTheme = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
+        if (currentTheme === 'dark') {
+            themeToggleBtn.text('☀️ Light Mode');
+        } else {
+            themeToggleBtn.text('🌙 Dark Mode');
+        }
 
-		$('textarea').autogrow();
+        themeToggleBtn.on('click', function() {
+            htmlElement.classList.toggle('dark-mode');
+            
+            if (htmlElement.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.text('☀️ Light Mode');
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.text('🌙 Dark Mode');
+            }
+        });
 
-	   	var content = $('textarea').val();
+        if(localStorage!='' && localStorage['content']!=null){
+            $('textarea').val(localStorage['content']);
+        }else{
+            $.get(initUrl)
+            .done(function( data ) {
+                $('textarea').val(data);
+            });
+        }
+		
 
-	    $('#output').html(marked(content));
+        $('textarea').autogrow();
 
-		setInterval(function(){
-			var content = $('textarea').val();
-			localStorage['content'] = content;
-	    	$('#output').html(marked(content));
-		}, 3000);
-	});
+       	var content = $('textarea').val();
+
+        $('#output').html(marked(content));
+
+        setInterval(function(){
+            var content = $('textarea').val();
+            localStorage['content'] = content;
+        	$('#output').html(marked(content));
+        }, 3000);
+    });
 
 }());
 

@@ -1,110 +1,145 @@
 @import url(http://fonts.googleapis.com/earlyaccess/droidarabicnaskh.css);
 @import url(http://fonts.googleapis.com/css?family=Open+Sans|Fira+Mono);
 
+:root {
+    --bg-color: #fff;
+    --text-color: #333;
+    --textarea-bg: #fbfbfb;
+    --textarea-shadow: #fCCEf0;
+    --code-bg: beige;
+    --code-color: #913D88;
+    --border-color: #d6d3d3;
+    --link-color: #4183c4;
+    --btn-bg: #fff;
+}
+
+html.dark-mode {
+    --bg-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --textarea-bg: #252526;
+    --textarea-shadow: #4a3b44;
+    --code-bg: #2d2d2d;
+    --code-color: #c678dd;
+    --border-color: #555;
+    --link-color: #61afef;
+    --btn-bg: #2d2d2d;
+}
+
 body {
-	background-color: #fff;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, h4, h5, h6, p, div, strong, em, ul, ol, li {
-	font-family:  'Open Sans','Droid Arabic Naskh', serif;
+    font-family:  'Open Sans','Droid Arabic Naskh', serif;
 }
 
 a {
-	text-decoration: none;
+    text-decoration: none;
+    color: var(--link-color);
 }
 
 * {
-	font-family: 'Open Sans','Droid Arabic Naskh', serif;
+    font-family: 'Open Sans','Droid Arabic Naskh', serif;
 }
 
 li {
-	padding-right: 1em;
+    padding-right: 1em;
 }
 
 li li {
-	padding-right: 2em;
+    padding-right: 2em;
 }
 
 li li li {
-	padding-right: 4em;
+    padding-right: 4em;
 }
 
 blockquote p {
-	border-right: 5px solid #d6d3d3;
-	padding-right: 8px;
-}
-
-#header {
-	
+    border-right: 5px solid var(--border-color);
+    padding-right: 8px;
 }
 
 #header #sitename {
-	text-align: center;
-	margin-bottom: 0px;
-	padding-bottom: 0px;
+    text-align: center;
+    margin-bottom: 0px;
+    padding-bottom: 0px;
 }
 
 #header #sitedescription {
-	text-align: center;
-	font-size: 1em;
-	margin-top: 0px;
-	padding-top: 0px;
-	margin-bottom: 2em;
+    text-align: center;
+    font-size: 1em;
+    margin-top: 0px;
+    padding-top: 0px;
+    margin-bottom: 2em;
 }
 
 #editor {
-	direction: rtl;
+    direction: rtl;
 }
 
-#editor #tools {
-	
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-weight: bold;
+    font-size: 0.9em;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    background-color: var(--btn-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-#editor #textbox {
-	
+#theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
 }
 
 #editor #textbox textarea {
-	background-color: #fbfbfb;
-	width: 90%;
-	padding: 1em;
-	-moz-box-shadow:    inset 0 0 0.25em #fCCEf0;
-	-webkit-box-shadow: inset 0 0 0.25em #fCCEf0;
-	box-shadow:         inset 0 0 0.25em #fCCEf0;
-}
-
-#editor #output {
-
+    background-color: var(--textarea-bg);
+    color: var(--text-color);
+    width: 90%;
+    padding: 1em;
+    -moz-box-shadow:    inset 0 0 0.25em var(--textarea-shadow);
+    -webkit-box-shadow: inset 0 0 0.25em var(--textarea-shadow);
+    box-shadow:         inset 0 0 0.25em var(--textarea-shadow);
+    border: 1px solid var(--border-color);
 }
 
 code {
-	display: inline-block;
-	direction: ltr;
-	font-family: 'Fira Mono', sans-serif;
-	padding: 0.5em;
-	font-size: 0.9em;
-	color: #913D88;
-	background-color: beige;
+    display: inline-block;
+    direction: ltr;
+    font-family: 'Fira Mono', sans-serif;
+    padding: 0.5em;
+    font-size: 0.9em;
+    color: var(--code-color);
+    background-color: var(--code-bg);
 }
 
 pre code {
-	display: block;
-	direction: ltr;
-	font-family: 'Fira Mono', sans-serif;
-	margin-left: 2em;
-	font-size: 0.9em;
-	color: #913D88;
-	background-color: beige;
+    display: block;
+    direction: ltr;
+    font-family: 'Fira Mono', sans-serif;
+    margin-left: 2em;
+    font-size: 0.9em;
+    color: var(--code-color);
+    background-color: var(--code-bg);
 }
 
 #footer {
-
+    color: var(--text-color);
 }
 
 #footer #footercontent {
-	text-align: right;
-	margin-top: 2em;
-	margin-right: 2em;
-	font-size: 0.9em;
-	font-family: 'Fira Mono', sans-serif;
+    text-align: right;
+    margin-top: 2em;
+    margin-right: 2em;
+    font-size: 0.9em;
+    font-family: 'Fira Mono', sans-serif;
 }
