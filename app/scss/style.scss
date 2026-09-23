@@ -23,6 +23,10 @@ body{
   }
 }
 
+* {
+	box-sizing: border-box;
+}
+
 #header{
    #sitename{
 		text-align: center;
@@ -44,17 +48,12 @@ body{
 #editor{
 	direction: rtl;
 
-  #tools{
-
-	}
-
-	#textbox{
-
-	}
-
 	#textbox textarea{
 			background-color: #fbfbfb;
-			width: 90%;
+			display: block;
+			width: 100%;
+			max-width: 100%;
+			min-height: 12em;
 			padding: 1em;
 			-moz-box-shadow:    inset 0 0 0.25em #fCCEf0;
 			-webkit-box-shadow: inset 0 0 0.25em #fCCEf0;
@@ -62,6 +61,8 @@ body{
 		}
 
 	#output{
+		max-width: 100%;
+		overflow-wrap: anywhere;
 
     code{
         display: inline-block;
@@ -81,16 +82,101 @@ body{
       color: #913D88;
             background-color: beige;
     }
+
+		pre {
+			max-width: 100%;
+			overflow-x: auto;
+		}
+
+		table {
+			display: block;
+			max-width: 100%;
+			overflow-x: auto;
+		}
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
 	}
+}
+
+#tools {
+	direction: rtl;
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto 1em auto;
+	padding: 0 1em;
+	box-sizing: border-box;
+	text-align: right;
+}
+
+.button-print {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background-color: #FD6C6C;
+	color: #fff;
+	border-radius: 4px;
+	padding: 0.5em 1.1em;
+	font-size: 0.9em;
+	cursor: pointer;
+	border: none;
 }
 
 
 #footer{
-  #footercontent{
+	p{
 		text-align: right;
 		margin-top: 2em;
-		margin-right: 2em;
+		margin-right: 1em;
+		margin-left: 1em;
 		font-size: 0.9em;
 		font-family: 'Fira Mono', sans-serif;
+	}
+}
+
+@media screen and (max-width: 767px) {
+	#editor {
+		#textbox,
+		#output {
+			display: block;
+			width: 100%;
+			max-width: 100%;
+		}
+
+		#textbox textarea {
+			min-height: 14em;
+		}
+	}
+
+	#tools {
+		padding: 0 0.5em;
+	}
+
+	.button-print {
+		max-width: 100%;
+	}
+
+	#footer p {
+		text-align: center;
+		line-height: 1.6;
+	}
+}
+
+@media screen and (max-width: 500px) {
+	#header {
+		#sitename {
+			padding: 0 3.5em;
+			font-size: 1.5em;
+		}
+
+		#sitedescription {
+			padding: 0 1em;
+		}
+	}
+
+	.github-corner {
+		display: none;
 	}
 }

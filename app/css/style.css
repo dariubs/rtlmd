@@ -15,6 +15,7 @@ a {
 
 * {
 	font-family: 'Open Sans','Droid Arabic Naskh', serif;
+	box-sizing: border-box;
 }
 
 li {
@@ -32,10 +33,6 @@ li li li {
 blockquote p {
 	border-right: 5px solid #d6d3d3;
 	padding-right: 8px;
-}
-
-#header {
-	
 }
 
 #header #sitename {
@@ -56,17 +53,45 @@ blockquote p {
 	direction: rtl;
 }
 
-#editor #tools {
-	
+#tools {
+	direction: rtl;
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto 1em auto;
+	padding: 0 1em;
+	box-sizing: border-box;
+	text-align: right;
 }
 
-#editor #textbox {
-	
+.button-print {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background-color: #FD6C6C;
+	color: #fff;
+	border-radius: 4px;
+	padding: 0.5em 1.1em;
+	font-size: 0.9em;
+	cursor: pointer;
+	border: none;
+	transition: background-color 0.2s ease;
+}
+
+.button-print:hover {
+	background-color: #e05555;
+	color: #fff;
+}
+
+.button-print svg {
+	vertical-align: middle;
 }
 
 #editor #textbox textarea {
 	background-color: #fbfbfb;
-	width: 90%;
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	min-height: 12em;
 	padding: 1em;
 	-moz-box-shadow:    inset 0 0 0.25em #fCCEf0;
 	-webkit-box-shadow: inset 0 0 0.25em #fCCEf0;
@@ -74,7 +99,24 @@ blockquote p {
 }
 
 #editor #output {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
 
+#editor #output pre {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+#editor #output table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+#editor #output img {
+	max-width: 100%;
+	height: auto;
 }
 
 code {
@@ -97,14 +139,99 @@ pre code {
 	background-color: beige;
 }
 
-#footer {
-
-}
-
-#footer #footercontent {
+#footer p {
 	text-align: right;
 	margin-top: 2em;
-	margin-right: 2em;
+	margin-right: 1em;
+	margin-left: 1em;
 	font-size: 0.9em;
 	font-family: 'Fira Mono', sans-serif;
+}
+
+@media screen and (max-width: 767px) {
+	#editor #textbox,
+	#editor #output {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	#editor #textbox textarea {
+		min-height: 14em;
+	}
+
+	#tools {
+		padding: 0 0.5em;
+	}
+
+	.button-print {
+		max-width: 100%;
+	}
+
+	#footer p {
+		text-align: center;
+		line-height: 1.6;
+	}
+}
+
+@media screen and (max-width: 500px) {
+	#header #sitename {
+		padding: 0 3.5em;
+		font-size: 1.5em;
+	}
+
+	#header #sitedescription {
+		padding: 0 1em;
+	}
+
+	.github-corner {
+		display: none;
+	}
+}
+
+@media print {
+	#header,
+	.github-corner,
+	#tools,
+	#textbox,
+	#footer {
+		display: none !important;
+	}
+
+	body {
+		background: #fff;
+		margin: 0;
+		padding: 0;
+	}
+
+	#editor {
+		display: block !important;
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	#output {
+		display: block !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		padding: 0 !important;
+		margin: 0 !important;
+		direction: rtl;
+	}
+
+	code, pre code {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	pre, blockquote, table, tr, img {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+
+	h1, h2, h3, h4, h5, h6 {
+		break-after: avoid;
+		page-break-after: avoid;
+	}
 }

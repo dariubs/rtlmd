@@ -2,28 +2,44 @@
 
 	var initUrl = 'https://rtlmd.productivity.directory/initcontent.md';
 
+	function renderMarkdown() {
+		var content = $('textarea').val();
+		if (typeof localStorage !== 'undefined') {
+			localStorage['content'] = content;
+		}
+		if (typeof marked !== 'undefined') {
+			$('#output').html(marked(content || ''));
+		}
+	}
+
 	$(document).ready(function(){
 		if(localStorage!='' && localStorage['content']!=null){
 			$('textarea').val(localStorage['content']);
+			renderMarkdown();
 		}else{
 			$.get(initUrl)
 			.done(function( data ) {
 				$('textarea').val(data);
+				renderMarkdown();
 			});
 		}
 
-
 		$('textarea').autogrow();
+		renderMarkdown();
 
-	   	var content = $('textarea').val();
-
-	    $('#output').html(marked(content));
+		$('textarea').on('input propertychange', function(){
+			renderMarkdown();
+		});
 
 		setInterval(function(){
-			var content = $('textarea').val();
-			localStorage['content'] = content;
-	    	$('#output').html(marked(content));
+			renderMarkdown();
 		}, 3000);
+
+		$('#btn-print').on('click', function(e){
+			e.preventDefault();
+			renderMarkdown();
+			window.print();
+		});
 	});
 
 }());
