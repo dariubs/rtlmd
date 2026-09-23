@@ -50,9 +50,12 @@ body{
 
 	#textbox textarea{
 			background-color: #fbfbfb;
+			border: 1px solid #ccc;
+			border-radius: 4px;
 			display: block;
-			width: 100%;
-			max-width: 100%;
+			width: calc(100% - 20px);
+			max-width: calc(100% - 20px);
+			margin: 10px;
 			min-height: 12em;
 			padding: 1em;
 			-moz-box-shadow:    inset 0 0 0.25em #fCCEf0;
@@ -63,6 +66,17 @@ body{
 	#output{
 		max-width: 100%;
 		overflow-wrap: anywhere;
+		border: 1px solid #ccc;
+		border-radius: 4px;
+		background-color: #fff;
+		min-height: 12em;
+		padding: 1em;
+		margin: 10px;
+		width: calc(50% - 20px);
+
+		> :first-child {
+			margin-top: 0;
+		}
 
     code{
         display: inline-block;
@@ -108,7 +122,10 @@ body{
 	margin: 0 auto 1em auto;
 	padding: 0 1em;
 	box-sizing: border-box;
-	text-align: right;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
 }
 
 .button-print {
@@ -145,7 +162,14 @@ body{
 			max-width: 100%;
 		}
 
+		#output {
+			width: calc(100% - 20px);
+			margin: 10px;
+		}
+
 		#textbox textarea {
+			width: calc(100% - 20px);
+			margin: 10px;
 			min-height: 14em;
 		}
 	}
@@ -178,5 +202,53 @@ body{
 
 	.github-corner {
 		display: none;
+	}
+}
+
+@media print {
+	#header,
+	.github-corner,
+	#tools,
+	#textbox,
+	#footer {
+		display: none !important;
+	}
+
+	body {
+		background: #fff;
+		margin: 0;
+		padding: 0;
+	}
+
+	#editor {
+		display: block !important;
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	#output {
+		display: block !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		padding: 0 !important;
+		margin: 0 !important;
+		border: none !important;
+		direction: rtl;
+	}
+
+	code, pre code {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	pre, blockquote, table, tr, img {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+
+	h1, h2, h3, h4, h5, h6 {
+		break-after: avoid;
+		page-break-after: avoid;
 	}
 }
