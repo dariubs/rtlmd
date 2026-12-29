@@ -3,27 +3,39 @@
 	var initUrl = 'https://rtlmd.productivity.directory/initcontent.md';
 
 	$(document).ready(function(){
-		if(localStorage!='' && localStorage['content']!=null){
-			$('textarea').val(localStorage['content']);
+		var $textarea = $('#textbox textarea');
+		var $output = $('#output');
+		var savedContent = localStorage.getItem('content');
+		var lastContent;
+
+		function updatePreview(content){
+			if(content !== lastContent){
+				$output.html(marked(content));
+				lastContent = content;
+			}
+		}
+
+		$textarea.on('input', function(){
+			var content = $textarea.val();
+			updatePreview(content);
+			localStorage.setItem('content', content);
+		});
+
+		if(savedContent !== null){
+			$textarea.val(savedContent);
+			updatePreview($textarea.val());
 		}else{
 			$.get(initUrl)
 			.done(function( data ) {
-				$('textarea').val(data);
+				// Do not overwrite edits made while the sample was loading.
+				if(lastContent === undefined){
+					$textarea.val(data);
+					updatePreview($textarea.val());
+				}
 			});
 		}
 
-
-		$('textarea').autogrow();
-
-	   	var content = $('textarea').val();
-
-	    $('#output').html(marked(content));
-
-		setInterval(function(){
-			var content = $('textarea').val();
-			localStorage['content'] = content;
-	    	$('#output').html(marked(content));
-		}, 3000);
+		$textarea.autogrow();
 	});
 
 }());
